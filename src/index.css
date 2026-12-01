@@ -37,7 +37,8 @@
 }
 
 html {
-  overflow-x: hidden;
+  /* clip (not hidden) so position:sticky still works */
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
@@ -46,7 +47,7 @@ body {
   background: var(--color-night);
   font-family: var(--font-sans);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -177,7 +178,8 @@ textarea:focus-visible {
 
 .scroll-reveal.revealed {
   opacity: 1;
-  transform: translateY(0);
+  /* none (not translateY(0)) so sticky descendants keep working */
+  transform: none;
 }
 
 ::-webkit-scrollbar {

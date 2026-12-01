@@ -2,12 +2,20 @@
   position: relative;
   padding: 5rem 1.25rem 6rem;
   background: var(--color-night);
-  overflow: hidden;
+  /* no overflow/transform on this section — sticky image needs a clean ancestor */
+  overflow: visible;
+}
+
+.about-me__wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about-me__header {
+  margin-bottom: 3rem;
 }
 
 .about-me__inner {
-  max-width: 1100px;
-  margin: 0 auto;
   display: grid;
   gap: 3rem;
   align-items: start;
@@ -16,29 +24,63 @@
 .about-me__visual {
   display: flex;
   justify-content: center;
+  width: 100%;
+}
+
+.about-me__visual-sticky {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .about-frame {
   position: relative;
-  width: min(92%, 360px);
+  width: min(78%, 280px);
+}
+
+.about-frame__glow {
+  position: absolute;
+  inset: -2rem;
+  border-radius: var(--radius-frame);
+  background: radial-gradient(
+    circle at 50% 40%,
+    rgba(var(--color-vice-rgb), 0.35),
+    transparent 68%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .about-frame__offset {
   position: absolute;
-  inset: 14px -12px -12px 14px;
-  border: 1.5px solid var(--color-vice);
+  inset: 0;
+  transform: translate(14px, 14px);
+  border: 1.5px solid rgba(var(--color-vice-rgb), 0.45);
   border-radius: var(--radius-frame);
-  opacity: 0.85;
   pointer-events: none;
+  z-index: 0;
+}
+
+.about-frame__shell {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--radius-frame);
+  padding: 1px;
+  background: linear-gradient(
+    145deg,
+    rgba(var(--color-vice-rgb), 0.85),
+    rgba(var(--color-sunset-rgb), 0.55),
+    rgba(var(--color-vice-rgb), 0.35)
+  );
 }
 
 .about-frame__media {
   position: relative;
-  border-radius: var(--radius-frame);
+  border-radius: calc(var(--radius-frame) - 1px);
   overflow: hidden;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   background: var(--color-surface);
-  border: 1px solid var(--color-line);
 }
 
 .about-frame__img {
@@ -66,10 +108,24 @@
 
 .about-frame__corner {
   position: absolute;
-  width: 18px;
-  height: 18px;
-  border: 1.5px solid rgba(245, 240, 247, 0.7);
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid rgba(246, 238, 241, 0.7);
   z-index: 2;
+}
+
+.about-frame__corner--tl {
+  top: 12px;
+  left: 12px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.about-frame__corner--tr {
+  top: 12px;
+  right: 12px;
+  border-left: 0;
+  border-bottom: 0;
 }
 
 .about-frame__corner--bl {
@@ -86,53 +142,113 @@
   border-top: 0;
 }
 
-.about-me__meta {
-  margin: 1.5rem 0 1.25rem;
+.about-me__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
 }
 
-.about-me__meta-label {
-  display: block;
+.about-me__identity {
+  margin: 0 0 1.75rem;
+  padding: 1.1rem 1.15rem 1.2rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1.15rem;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(var(--color-vice-rgb), 0.12),
+      transparent 42%
+    ),
+    rgba(var(--color-surface-rgb), 0.45);
+}
+
+.about-me__identity-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.about-me__identity-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-mute);
-  margin-bottom: 0.35rem;
+  color: var(--color-sunset);
+}
+
+.about-me__identity-status::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--color-sunset);
+  box-shadow: 0 0 0 3px rgba(var(--color-sunset-rgb), 0.22);
 }
 
 .about-me__name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 1.2rem + 1.5vw, 2.4rem);
+  font-size: clamp(2rem, 1.2rem + 2vw, 2.75rem);
   letter-spacing: 0.03em;
   text-transform: uppercase;
   line-height: 1;
   color: var(--color-ink);
 }
 
-.about-me__role {
-  margin: 0.4rem 0 0;
-  color: var(--color-vice);
-  font-weight: 600;
-  font-size: 0.95rem;
+.about-me__tags {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 }
 
-.about-me__intro,
-.about-me__text {
-  margin: 0 0 1rem;
+.about-me__tags li {
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line-strong);
+  background: rgba(var(--color-night-rgb), 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--color-label);
-  font-size: 1rem;
-  line-height: 1.7;
-  max-width: 40rem;
 }
 
-.about-me__intro {
-  color: var(--color-ink);
-  font-weight: 500;
+.about-me__statement {
+  margin: 0 0 1.35rem;
+  max-width: 38rem;
+  font-size: clamp(1.12rem, 1rem + 0.55vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.55;
+  background-image: linear-gradient(90deg, var(--color-vice), var(--color-sunset));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.about-me__copy {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+  margin-bottom: 0.25rem;
+}
+
+.about-me__copy p {
+  margin: 0;
+  color: var(--color-mute);
+  font-size: 1rem;
+  line-height: 1.75;
 }
 
 .about-highlights {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
   padding: 1.35rem 1.25rem;
   border: 1px solid var(--color-line);
   border-radius: 1.25rem;
@@ -177,25 +293,41 @@
     padding: 6.5rem 2rem 7rem;
   }
 
+  .about-me__header {
+    margin-bottom: 4rem;
+  }
+
   .about-highlights__list {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .about-frame__offset {
+    transform: translate(18px, 18px);
   }
 }
 
 @media (min-width: 960px) {
   .about-me__inner {
-    grid-template-columns: 360px 1fr;
-    gap: 4rem;
-    align-items: start;
+    grid-template-columns: minmax(220px, 0.72fr) 1.35fr;
+    gap: 3.5rem;
+    align-items: stretch;
   }
 
   .about-me__visual {
     justify-content: flex-start;
+    align-items: flex-start;
+  }
+
+  /* sticky lives inside a stretched column so it has room to pin */
+  .about-me__visual-sticky {
     position: sticky;
-    top: 6rem;
+    top: 6.5rem;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .about-frame {
+    width: 100%;
+    max-width: 280px;
   }
 }
-
-
-
-
