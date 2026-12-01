@@ -32,8 +32,20 @@
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(var(--color-night-rgb), 0.72) 0%, rgba(var(--color-night-rgb), 0.42) 42%, rgba(var(--color-night-rgb), 0.12) 68%, rgba(var(--color-night-rgb), 0.28) 100%),
-    linear-gradient(180deg, rgba(var(--color-night-rgb), 0.35) 0%, transparent 28%, transparent 72%, rgba(var(--color-night-rgb), 0.45) 100%);
+    linear-gradient(
+      90deg,
+      rgba(var(--color-night-rgb), 0.72) 0%,
+      rgba(var(--color-night-rgb), 0.42) 42%,
+      rgba(var(--color-night-rgb), 0.12) 68%,
+      rgba(var(--color-night-rgb), 0.28) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(var(--color-night-rgb), 0.35) 0%,
+      transparent 28%,
+      transparent 72%,
+      rgba(var(--color-night-rgb), 0.45) 100%
+    );
 }
 
 .hero__inner {
@@ -211,18 +223,34 @@
 }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes bannerDrift {
-  from { transform: scale(1.02) translate3d(0, 0, 0); }
-  to { transform: scale(1.06) translate3d(-1.2%, 0.8%, 0); }
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.06) translate3d(-1.2%, 0.8%, 0);
+  }
 }
 
 @keyframes scrollDot {
-  0% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(16px); }
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

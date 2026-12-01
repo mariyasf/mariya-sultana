@@ -1,8 +1,9 @@
 ﻿.contact {
   position: relative;
+  z-index: 1;
   padding: 5rem 1.25rem 4.5rem;
-  background: var(--color-night);
-  overflow: clip;
+  background: transparent;
+  overflow: visible;
   scroll-margin-top: 5.75rem;
 }
 

@@ -55,11 +55,15 @@ const AboutMe = () => {
 
   return (
     <section
-      className="about-me ambient-stage"
+      className="about-me section-photo"
       id="about-me"
       aria-label="Built to ship, not just to demo"
     >
-      <div className="about-me__wrap">
+      <div className="section-photo__stage" aria-hidden="true">
+        <div className="section-photo__banner" />
+        <div className="section-photo__veil" />
+      </div>
+      <div className="about-me__wrap section-photo__content">
         <header className="about-me__header scroll-reveal">
           <p className="section-eyebrow">
             <span className="section-eyebrow__num">02</span>

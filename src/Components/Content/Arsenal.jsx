@@ -46,8 +46,12 @@ const categories = [
 
 const Arsenal = () => {
   return (
-    <section className="skills scroll-reveal" id="skills" aria-label="Skills">
-      <div className="skills__inner">
+    <section className="skills section-photo" id="skills" aria-label="Skills">
+      <div className="section-photo__stage" aria-hidden="true">
+        <div className="section-photo__banner" />
+        <div className="section-photo__veil" />
+      </div>
+      <div className="skills__inner section-photo__content scroll-reveal">
         <header className="skills__header">
           <p className="section-eyebrow">
             <span className="section-eyebrow__num">03</span>

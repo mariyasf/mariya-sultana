@@ -78,8 +78,12 @@ const Education = () => {
   };
 
   return (
-    <section className="journey scroll-reveal" id="journey" aria-label="The Journey">
-      <div className="journey__inner">
+    <section className="journey section-photo" id="journey" aria-label="The Journey">
+      <div className="section-photo__stage" aria-hidden="true">
+        <div className="section-photo__banner" />
+        <div className="section-photo__veil" />
+      </div>
+      <div className="journey__inner section-photo__content scroll-reveal">
         <header className="journey__header">
           <p className="section-eyebrow">
             <span className="section-eyebrow__num">04</span>

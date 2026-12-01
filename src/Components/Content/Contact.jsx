@@ -31,7 +31,7 @@ const Contact = () => {
   };
 
   return (
-    <section className="contact ambient-stage scroll-reveal" id="contact" aria-label="Final Mission">
+    <section className="contact scroll-reveal" id="contact" aria-label="Final Mission">
       <div className="contact__inner">
         <header className="contact__header">
           <p className="section-eyebrow">

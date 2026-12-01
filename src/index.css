@@ -159,6 +159,51 @@ textarea:focus-visible {
     radial-gradient(50% 40% at 70% 80%, rgba(101, 27, 57, 0.16), transparent 70%);
 }
 
+/* Mid-section photo BGs — sticky full-viewport art + brand gradient veil */
+.section-photo {
+  --section-photo: none;
+  position: relative;
+  isolation: isolate;
+  background: var(--color-night);
+}
+
+.section-photo__stage {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100vh;
+  height: 100svh;
+  pointer-events: none;
+}
+
+.section-photo__banner {
+  position: absolute;
+  inset: 0;
+  background: var(--section-photo) center / cover no-repeat;
+}
+
+.section-photo__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(var(--color-night-rgb), 0.48) 0%,
+      rgba(var(--color-night-rgb), 0.32) 45%,
+      rgba(var(--color-night-rgb), 0.52) 100%
+    ),
+    radial-gradient(60% 50% at 20% 20%, rgba(var(--color-vice-rgb), 0.18), transparent 70%),
+    radial-gradient(55% 45% at 85% 15%, rgba(var(--color-sunset-rgb), 0.12), transparent 65%),
+    radial-gradient(50% 40% at 70% 80%, rgba(101, 27, 57, 0.16), transparent 70%);
+}
+
+.section-photo__content {
+  position: relative;
+  z-index: 1;
+  margin-top: -100vh;
+  margin-top: -100svh;
+}
+
 .grain-overlay::before {
   content: "";
   position: absolute;
@@ -209,5 +254,52 @@ textarea:focus-visible {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+.site-closing {
+  position: relative;
+  isolation: isolate;
+  /* overflow must stay visible so sticky stage can pin */
+  background: var(--color-night);
+}
+
+.site-closing__stage {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100vh;
+  height: 100svh;
+  pointer-events: none;
+}
+
+.site-closing__banner {
+  position: absolute;
+  inset: 0;
+  background: url("/footer.png") center / cover no-repeat;
+}
+
+.site-closing__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(var(--color-night-rgb), 0.62) 0%,
+      rgba(var(--color-night-rgb), 0.4) 45%,
+      rgba(var(--color-night-rgb), 0.48) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(var(--color-night-rgb), 0.35) 0%,
+      transparent 40%,
+      rgba(var(--color-night-rgb), 0.22) 100%
+    );
+}
+
+.site-closing__content {
+  position: relative;
+  z-index: 1;
+  margin-top: -100vh;
+  margin-top: -100svh;
 }
 

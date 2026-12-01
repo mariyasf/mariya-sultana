@@ -47,8 +47,16 @@ const Content = () => {
       <Arsenal />
       <Education />
       <Protfolio />
-      <Contact />
-      <Footer />
+      <div className="site-closing">
+        <div className="site-closing__stage" aria-hidden="true">
+          <div className="site-closing__banner" />
+          <div className="site-closing__veil" />
+        </div>
+        <div className="site-closing__content">
+          <Contact />
+          <Footer />
+        </div>
+      </div>
     </div>
   );
 };

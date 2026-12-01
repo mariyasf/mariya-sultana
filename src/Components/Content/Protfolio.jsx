@@ -84,8 +84,12 @@ const Protfolio = () => {
   };
 
   return (
-    <section className="missions scroll-reveal" id="portfolio" aria-label="Mission Select">
-      <div className="missions__inner">
+    <section className="missions section-photo" id="portfolio" aria-label="Mission Select">
+      <div className="section-photo__stage" aria-hidden="true">
+        <div className="section-photo__banner" />
+        <div className="section-photo__veil" />
+      </div>
+      <div className="missions__inner section-photo__content scroll-reveal">
         <header className="missions__header">
           <p className="section-eyebrow">
             <span className="section-eyebrow__num">05</span>

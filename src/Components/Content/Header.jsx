@@ -20,16 +20,13 @@ const Header = () => {
           <span className="hero__title-line text-horizon">Sultana</span>
         </h1>
 
-        <p className="hero__role">
-          mPair Technologies Ltd.
-        </p>
+        <p className="hero__role">mPair Technologies Ltd.</p>
 
         <p className="hero__tagline">I build products that ship end to end.</p>
         <p className="hero__desc">
-        From crafting intuitive frontends with React and Next.js to building scalable 
-        SaaS backends with NestJS, GraphQL & REST APIs, I take ideas from development to 
-        deployment through database design, server management, and CI/CD.
-          
+          From crafting intuitive frontends with React and Next.js to building scalable SaaS
+          backends with NestJS, GraphQL &amp; REST APIs, I take ideas from development to deployment
+          through database design, server management, and CI/CD.
         </p>
 
         <div className="hero__actions">
@@ -47,16 +44,36 @@ const Header = () => {
         </div>
 
         <div className="hero__social">
-          <a href="https://github.com/mariyasf" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <a
+            href="https://github.com/mariyasf"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
             <FaGithub />
           </a>
-          <a href="https://www.linkedin.com/in/mariyasf/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <a
+            href="https://www.linkedin.com/in/mariyasf/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
             <FaLinkedin />
           </a>
-          <a href="https://www.facebook.com/maruuyaa36/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <a
+            href="https://www.facebook.com/maruuyaa36/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+          >
             <FaFacebook />
           </a>
-          <a href="https://twitter.com/mariyasf" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+          <a
+            href="https://twitter.com/mariyasf"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X (Twitter)"
+          >
             <FaXTwitter />
           </a>
         </div>
@@ -70,5 +87,3 @@ const Header = () => {
 };
 
 export default Header;
-
-
