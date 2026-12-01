@@ -43,8 +43,9 @@
       180deg,
       rgba(var(--color-night-rgb), 0.35) 0%,
       transparent 28%,
-      transparent 72%,
-      rgba(var(--color-night-rgb), 0.45) 100%
+      transparent 58%,
+      rgba(var(--color-night-rgb), 0.55) 82%,
+      rgba(var(--color-night-rgb), 0.96) 100%
     );
 }
 

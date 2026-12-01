@@ -186,22 +186,44 @@ textarea:focus-visible {
   position: absolute;
   inset: 0;
   background:
+    /* Short soft fades so neighboring sections blend without a black band */
     linear-gradient(
       180deg,
-      rgba(var(--color-night-rgb), 0.48) 0%,
-      rgba(var(--color-night-rgb), 0.32) 45%,
-      rgba(var(--color-night-rgb), 0.52) 100%
+      rgba(var(--color-night-rgb), 0.88) 0%,
+      rgba(var(--color-night-rgb), 0.35) 5%,
+      rgba(var(--color-night-rgb), 0.28) 50%,
+      rgba(var(--color-night-rgb), 0.4) 95%,
+      rgba(var(--color-night-rgb), 0.9) 100%
     ),
     radial-gradient(60% 50% at 20% 20%, rgba(var(--color-vice-rgb), 0.18), transparent 70%),
     radial-gradient(55% 45% at 85% 15%, rgba(var(--color-sunset-rgb), 0.12), transparent 65%),
     radial-gradient(50% 40% at 70% 80%, rgba(101, 27, 57, 0.16), transparent 70%);
 }
 
-.section-photo__content {
+/* Pull content over sticky stage — do not use shorthand margin on this node */
+.section-photo > .section-photo__content {
   position: relative;
   z-index: 1;
   margin-top: -100vh;
   margin-top: -100svh;
+  /* Vertical rhythm lives here so the sticky stage is edge-to-edge (no black gap).
+     Keep top padding modest so the next chapter reads immediately after the hero. */
+  padding: 3.25rem 1.25rem 5rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .section-photo > .section-photo__content {
+    padding-top: 4.5rem;
+    padding-bottom: 6.25rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .section-photo > .section-photo__content {
+    padding-top: 5.25rem;
+    padding-bottom: 7rem;
+  }
 }
 
 .grain-overlay::before {

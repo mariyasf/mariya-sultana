@@ -1,4 +1,5 @@
 ﻿import { useEffect } from "react";
+import BackToTop from "../BackToTop/BackToTop";
 import Footer from "../Footer/Footer";
 import AboutMe from "./AboutMe";
 import Arsenal from "./Arsenal";
@@ -57,6 +58,7 @@ const Content = () => {
           <Footer />
         </div>
       </div>
+      <BackToTop />
     </div>
   );
 };
