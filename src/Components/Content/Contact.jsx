@@ -48,35 +48,53 @@ const Contact = () => {
         </header>
 
         <div className="contact__grid">
-          <div className="contact__links">
-            <a href="mailto:mariasultanafahmida@gmail.com" className="contact__link">
-              <MdEmail />
-              <span>mariasultanafahmida@gmail.com</span>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/mariyasf/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact__link"
-            >
-              <FaLinkedin />
-              <span>LinkedIn</span>
-            </a>
-            <a
-              href="https://github.com/mariyasf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact__link"
-            >
-              <FaGithub />
-              <span>GitHub</span>
-            </a>
+          <aside className="contact__aside">
+            <p className="contact__label">
+              <span className="contact__label-rule" aria-hidden="true" />
+              Direct lines
+            </p>
+
+            <ul className="contact__links">
+              <li>
+                <a href="mailto:mariasultanafahmida@gmail.com" className="contact__link">
+                  <MdEmail aria-hidden="true" />
+                  <span>mariasultanafahmida@gmail.com</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/mariyasf/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact__link"
+                >
+                  <FaLinkedin aria-hidden="true" />
+                  <span>LinkedIn</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/mariyasf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact__link"
+                >
+                  <FaGithub aria-hidden="true" />
+                  <span>GitHub</span>
+                </a>
+              </li>
+            </ul>
+
             <a className="contact__cv" href="/Mariya-Sultana.pdf" download>
               Download CV
             </a>
-          </div>
+          </aside>
 
           <form className="contact__form" onSubmit={handleSubmit} method="POST">
+            <p className="contact__label">
+              <span className="contact__label-rule" aria-hidden="true" />
+              Send a message
+            </p>
             <input type="hidden" name="form-name" value="contact" />
             <div className="contact__row">
               <label className="contact__field">

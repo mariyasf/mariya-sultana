@@ -98,6 +98,33 @@
   text-transform: uppercase;
 }
 
+.missions__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+.missions__more-btn {
+  margin: 0;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 0.65rem;
+  background: rgba(var(--color-surface-rgb), 0.45);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.missions__more-btn:hover {
+  border-color: rgba(var(--color-vice-rgb), 0.5);
+  background: rgba(var(--color-vice-rgb), 0.12);
+  color: var(--color-ink);
+}
+
 .mission-card {
   display: flex;
   flex-direction: column;

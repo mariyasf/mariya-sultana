@@ -1,21 +1,31 @@
 ﻿import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 import "./CSS/protfolio.css";
 
+const TECH_HINT =
+  /^(html5?|css3?|javascript|typescript|react|next\.?js|node\.?js|express\.?js|nestjs|graphql|rest\s*api|mysql|mongodb|sqlite|firebase|prisma|jwt|vite|tailwind|docker|nginx|vercel|cpanel\s*vps|exonhost|routing|pos|ecommerce|e-commerce)$/i;
+
 const cleanTitle = (title = "") =>
   title.replace(/,\s*mPair Technologies Ltd\.?/i, "").trim();
+
+const pickTags = (categories = "", limit = 4) => {
+  const parts = categories
+    .split(",")
+    .map((c) => c.trim())
+    .filter(Boolean)
+    .filter((c) => !/^client project$/i.test(c));
+
+  const tech = parts.filter((c) => c.length <= 22 && TECH_HINT.test(c.replace(/\s+/g, " ")));
+  const short = parts.filter((c) => c.length <= 28);
+  const chosen = (tech.length ? tech : short).slice(0, limit);
+  return chosen;
+};
 
 const ProtfolioCard = ({ proj, index = 0, featured = false }) => {
   const { image, live_link, title, github_link, categories, filterTags } = proj;
   const client = Array.isArray(filterTags) && filterTags.includes("client");
   const missionNum = String(index + 1).padStart(2, "0");
   const displayTitle = cleanTitle(title);
-  const tags = categories
-    ? categories
-        .split(",")
-        .map((c) => c.trim())
-        .filter((c) => c && !/^client project$/i.test(c))
-        .slice(0, featured ? 5 : 3)
-    : [];
+  const tags = pickTags(categories, featured ? 5 : 3);
 
   return (
     <article className={`mission-card ${featured ? "mission-card--featured" : ""}`}>
@@ -35,9 +45,7 @@ const ProtfolioCard = ({ proj, index = 0, featured = false }) => {
         </div>
 
         <h3 className="mission-card__title">{displayTitle}</h3>
-        {client && (
-          <p className="mission-card__place">mPair Technologies Ltd.</p>
-        )}
+        {client && <p className="mission-card__place">mPair Technologies Ltd.</p>}
 
         {tags.length > 0 && (
           <ul className="mission-card__tags">
