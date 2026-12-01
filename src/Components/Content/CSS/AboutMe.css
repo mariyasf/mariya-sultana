@@ -1,6 +1,7 @@
 .about-me {
   position: relative;
-  padding: 5rem 1.15rem 5.5rem;
+  /* match navbar-container horizontal gutter */
+  padding: 5rem 1.25rem 5.5rem;
   background: var(--color-night);
   overflow: visible;
   scroll-margin-top: 5.75rem;
@@ -10,7 +11,7 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1100px; /* same as .desktop-nav */
   margin: 0 auto;
 }
 
@@ -191,7 +192,6 @@
   flex-direction: column;
   min-width: 0;
   width: 100%;
-  max-width: 40rem;
 }
 
 .about-me__kicker {
@@ -233,7 +233,7 @@
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  margin: 0 0 1.1rem;
+  margin: 0 0 1.2rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.18em;
@@ -249,60 +249,132 @@
   background: linear-gradient(90deg, var(--color-vice), var(--color-sunset));
 }
 
-.about-focus__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.about-focus__tabs {
   display: grid;
-  gap: 0;
-  border-top: 1px solid var(--color-line);
+  gap: 1.15rem;
 }
 
-.about-focus__item {
-  display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  gap: 0.75rem;
-  align-items: start;
-  padding: 0.9rem 0;
+.about-focus__tablist {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+  scrollbar-width: thin;
   border-bottom: 1px solid var(--color-line);
-  transition: background 0.25s ease;
 }
 
-.about-focus__item:hover {
-  background: linear-gradient(
-    90deg,
-    rgba(var(--color-vice-rgb), 0.08),
-    transparent 70%
-  );
+.about-focus__tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.7rem 0.55rem 0.8rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  color: var(--color-mute);
+  cursor: pointer;
+  font: inherit;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.about-focus__tab:hover {
+  color: var(--color-ink);
+}
+
+.about-focus__tab.is-active {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-vice);
 }
 
 .about-focus__num {
   font-family: var(--font-mono);
   color: var(--color-vice);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
-  padding-top: 0.2rem;
 }
 
-.about-focus__body {
-  display: grid;
-  gap: 0.25rem;
+.about-focus__tab-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.about-focus__panel {
   min-width: 0;
+  padding: 1.15rem 1.1rem 1.2rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1.1rem;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(var(--color-vice-rgb), 0.1),
+      transparent 55%
+    ),
+    rgba(var(--color-surface-rgb), 0.4);
+  animation: focusPanelIn 0.28s ease;
+}
+
+.about-focus__panel-kicker {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-sunset);
 }
 
 .about-focus__title {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 0.95rem + 0.55vw, 1.35rem);
+  font-size: clamp(1.35rem, 1.05rem + 0.8vw, 1.75rem);
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  line-height: 1.1;
+  line-height: 1.05;
   color: var(--color-ink);
 }
 
 .about-focus__note {
+  margin: 0.75rem 0 0;
   color: var(--color-mute);
-  font-size: 0.88rem;
-  line-height: 1.5;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  max-width: 34rem;
+}
+
+.about-focus__tags {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.about-focus__tags li {
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-label);
+}
+
+@keyframes focusPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes aboutGlow {
@@ -318,17 +390,56 @@
 
 @media (min-width: 640px) {
   .about-me {
-    padding: 5.75rem 1.75rem 6rem;
+    padding: 5.75rem 1.25rem 6rem;
   }
 
   .about-frame__caption {
     text-align: left;
   }
+
+  .about-focus__tabs {
+    grid-template-columns: minmax(11rem, 0.9fr) minmax(0, 1.4fr);
+    gap: 1.35rem;
+    align-items: start;
+  }
+
+  .about-focus__tablist {
+    flex-direction: column;
+    overflow: visible;
+    border-bottom: 0;
+    border-left: 1px solid var(--color-line);
+    gap: 0;
+    padding-bottom: 0;
+  }
+
+  .about-focus__tab {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0.75rem 0.85rem;
+    border-bottom: 0;
+    border-left: 2px solid transparent;
+    margin: 0 0 0 -1px;
+    text-align: left;
+  }
+
+  .about-focus__tab.is-active {
+    border-bottom-color: transparent;
+    border-left-color: var(--color-vice);
+    background: linear-gradient(
+      90deg,
+      rgba(var(--color-vice-rgb), 0.12),
+      transparent 80%
+    );
+  }
+
+  .about-focus__panel {
+    min-height: 11.5rem;
+  }
 }
 
 @media (min-width: 768px) {
   .about-me {
-    padding: 6.75rem 2rem 7rem;
+    padding: 6.75rem 1.25rem 7rem;
   }
 
   .about-me__header {
@@ -380,5 +491,9 @@
 
   .about-frame:hover .about-frame__img {
     transform: none;
+  }
+
+  .about-focus__panel {
+    animation: none;
   }
 }

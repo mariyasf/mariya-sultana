@@ -50,7 +50,7 @@ const Protfolio = () => {
       <div className="missions__inner">
         <header className="missions__header">
           <p className="section-eyebrow">
-            <span className="section-eyebrow__num">04</span>
+            <span className="section-eyebrow__num">05</span>
             <span className="section-eyebrow__rule" aria-hidden="true" />
             <span>Mission Select</span>
           </p>

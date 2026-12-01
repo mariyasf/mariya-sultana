@@ -42,7 +42,7 @@ const Education = () => {
       <div className="journey__inner">
         <header className="journey__header">
           <p className="section-eyebrow">
-            <span className="section-eyebrow__num">03</span>
+            <span className="section-eyebrow__num">04</span>
             <span className="section-eyebrow__rule" aria-hidden="true" />
             <span>The Journey</span>
           </p>

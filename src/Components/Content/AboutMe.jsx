@@ -1,29 +1,58 @@
+import { useState } from "react";
 import "./CSS/AboutMe.css";
 
 const focusAreas = [
   {
+    id: "saas",
     title: "SaaS delivery",
-    note: "Multi-tenant products from API design to production",
+    note: "Multi-tenant products from API design to production — customer apps, admin panels, and the release path between them.",
+    tags: ["Multi-tenant", "E-commerce", "Ship"],
   },
   {
+    id: "backend",
     title: "Backend systems",
-    note: "NestJS, GraphQL, REST APIs, and MySQL performance",
+    note: "NestJS, GraphQL, REST APIs, and MySQL tuned for real traffic — architecture that stays fast as the product grows.",
+    tags: ["NestJS", "GraphQL", "MySQL"],
   },
   {
+    id: "leadership",
     title: "Team leadership",
-    note: "Guiding engineers and keeping releases on track",
+    note: "Guiding engineers, unblocking delivery, and keeping releases on track without slowing the craft down.",
+    tags: ["Mentoring", "Delivery", "Reviews"],
   },
   {
+    id: "solving",
     title: "Problem solving",
-    note: "Competitive programming habits applied to real systems",
+    note: "Competitive programming habits applied to real systems — break the problem down, pick the right tool, ship what runs.",
+    tags: ["CP", "Debugging", "Clarity"],
   },
   {
+    id: "teaching",
     title: "Teaching",
-    note: "CSE courses, labs, and competitive programming mentorship",
+    note: "CSE courses, programming labs, and competitive programming mentorship — turning hard concepts into usable skill.",
+    tags: ["CSE", "Labs", "Bootcamp"],
   },
 ];
 
 const AboutMe = () => {
+  const [activeFocus, setActiveFocus] = useState(0);
+  const current = focusAreas[activeFocus];
+
+  const onFocusKeyDown = (event) => {
+    const forward = event.key === "ArrowDown" || event.key === "ArrowRight";
+    const backward = event.key === "ArrowUp" || event.key === "ArrowLeft";
+    if (!forward && !backward && event.key !== "Home" && event.key !== "End") return;
+
+    event.preventDefault();
+    let next = activeFocus;
+    if (forward) next = (activeFocus + 1) % focusAreas.length;
+    if (backward) next = (activeFocus - 1 + focusAreas.length) % focusAreas.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = focusAreas.length - 1;
+    setActiveFocus(next);
+    document.getElementById(`focus-tab-${next}`)?.focus();
+  };
+
   return (
     <section
       className="about-me ambient-stage"
@@ -102,17 +131,51 @@ const AboutMe = () => {
                 <span className="about-focus__rule" aria-hidden="true" />
                 Where I focus
               </p>
-              <ul className="about-focus__list">
-                {focusAreas.map((item, i) => (
-                  <li key={item.title} className="about-focus__item">
-                    <span className="about-focus__num">0{i + 1}</span>
-                    <div className="about-focus__body">
-                      <span className="about-focus__title">{item.title}</span>
-                      <span className="about-focus__note">{item.note}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+
+              <div className="about-focus__tabs">
+                <div
+                  className="about-focus__tablist"
+                  role="tablist"
+                  aria-label="Focus areas"
+                  onKeyDown={onFocusKeyDown}
+                >
+                  {focusAreas.map((item, i) => {
+                    const selected = i === activeFocus;
+                    return (
+                      <button
+                        key={item.id}
+                        id={`focus-tab-${i}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={selected}
+                        aria-controls={`focus-panel-${i}`}
+                        tabIndex={selected ? 0 : -1}
+                        className={`about-focus__tab ${selected ? "is-active" : ""}`}
+                        onClick={() => setActiveFocus(i)}
+                      >
+                        <span className="about-focus__num">0{i + 1}</span>
+                        <span className="about-focus__tab-label">{item.title}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div
+                  id={`focus-panel-${activeFocus}`}
+                  role="tabpanel"
+                  aria-labelledby={`focus-tab-${activeFocus}`}
+                  className="about-focus__panel"
+                >
+                  <p className="about-focus__panel-kicker">Focus 0{activeFocus + 1}</p>
+                  <h3 className="about-focus__title">{current.title}</h3>
+                  <p className="about-focus__note">{current.note}</p>
+                  <ul className="about-focus__tags">
+                    {current.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </div>

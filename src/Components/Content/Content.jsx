@@ -45,9 +45,9 @@ const Content = () => {
     <div className="site-content">
       <Header />
       <AboutMe />
+      <Arsenal />
       <Education />
       <Protfolio />
-      <Arsenal />
       <Contact />
       <Footer />
       <BackToTop />

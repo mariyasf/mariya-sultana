@@ -25,9 +25,9 @@ const NavBar = () => {
     const sections = [
       { id: "home", el: document.getElementById("header") },
       { id: "about", el: document.getElementById("about-me") },
+      { id: "skills", el: document.getElementById("skills") },
       { id: "journey", el: document.getElementById("journey") },
       { id: "projects", el: document.getElementById("portfolio") },
-      { id: "arsenal", el: document.getElementById("arsenal") },
       { id: "contact", el: document.getElementById("contact") },
     ].filter((s) => s.el);
 
@@ -58,9 +58,9 @@ const NavBar = () => {
   const navLinks = [
     { id: "home", label: "Home", href: "#header" },
     { id: "about", label: "About Me", href: "#about-me" },
+    { id: "skills", label: "Skills", href: "#skills" },
     { id: "journey", label: "Journey", href: "#journey" },
     { id: "projects", label: "My Projects", href: "#portfolio" },
-    { id: "arsenal", label: "Arsenal", href: "#arsenal" },
   ];
 
   const navList = (
