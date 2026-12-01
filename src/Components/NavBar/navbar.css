@@ -39,9 +39,12 @@
   height: 40px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1.5px solid rgba(246, 238, 241, 0.28);
-  background: #000;
+  object-position: center;
+  border: 1.5px solid rgba(246, 238, 241, 0.35);
+  background: #0a0004;
   display: block;
+  /* favicon is dark-on-black — lift it so it reads on the pill navbar */
+  filter: brightness(1.45) contrast(1.12) saturate(1.05);
 }
 
 .nav-menu {
@@ -133,7 +136,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.45rem 0.55rem 0.45rem 0.45rem;
+  gap: 0.75rem;
+  padding: 0.4rem 0.45rem 0.4rem 0.4rem;
   max-width: 1100px;
   margin: 0 auto;
   background: rgba(var(--color-surface-rgb), 0.92);
@@ -144,24 +148,38 @@
   -webkit-backdrop-filter: blur(14px);
 }
 
+.mobile-header .logo-img {
+  width: 38px;
+  height: 38px;
+}
+
 .mobile-menu-toggle {
   width: 42px;
   height: 42px;
   border-radius: 999px;
   border: 1px solid rgba(246, 238, 241, 0.2);
   background: transparent;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
   cursor: pointer;
   padding: 0;
+  margin: 0;
+  line-height: 0;
+  flex-shrink: 0;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 .mobile-menu-toggle span {
   display: block;
   width: 16px;
   height: 1.5px;
+  border-radius: 999px;
   background: var(--color-ink);
+  transform-origin: center;
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
