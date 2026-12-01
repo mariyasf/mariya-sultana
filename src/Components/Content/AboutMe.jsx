@@ -1,157 +1,191 @@
-import './CSS/AboutMe.css';
+import { useState } from "react";
+import "./CSS/AboutMe.css";
 
-const ICON_SIZE = 36;
-const devicon = (path) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${path}`;
+const focusAreas = [
+  {
+    id: "saas",
+    title: "SaaS delivery",
+    note: "Multi-tenant products from API design to production — customer apps, admin panels, and the release path between them.",
+    tags: ["Multi-tenant", "E-commerce", "Ship"],
+  },
+  {
+    id: "backend",
+    title: "Backend systems",
+    note: "NestJS, GraphQL, REST APIs, and MySQL tuned for real traffic — architecture that stays fast as the product grows.",
+    tags: ["NestJS", "GraphQL", "MySQL"],
+  },
+  {
+    id: "leadership",
+    title: "Team leadership",
+    note: "Guiding engineers, unblocking delivery, and keeping releases on track without slowing the craft down.",
+    tags: ["Mentoring", "Delivery", "Reviews"],
+  },
+  {
+    id: "solving",
+    title: "Problem solving",
+    note: "Competitive programming habits applied to real systems — break the problem down, pick the right tool, ship what runs.",
+    tags: ["CP", "Debugging", "Clarity"],
+  },
+  {
+    id: "teaching",
+    title: "Teaching",
+    note: "CSE courses, programming labs, and competitive programming mentorship — turning hard concepts into usable skill.",
+    tags: ["CSE", "Labs", "Bootcamp"],
+  },
+];
 
 const AboutMe = () => {
-    const tech = {
-        languages: [
-            { src: devicon('c/c-original.svg'), alt: 'C', title: 'C' },
-            { src: devicon('cplusplus/cplusplus-original.svg'), alt: 'C++', title: 'C++' },
-            { src: devicon('javascript/javascript-original.svg'), alt: 'JavaScript', title: 'JavaScript' },
-            { src: devicon('python/python-original.svg'), alt: 'Python', title: 'Python' },
-            { src: devicon('typescript/typescript-original.svg'), alt: 'TypeScript', title: 'TypeScript' },
-            { src: devicon('nodejs/nodejs-original.svg'), alt: 'Node.js', title: 'Node.js' },
-        ],
-        frontend: [
-            { src: devicon('html5/html5-original.svg'), alt: 'HTML5', title: 'HTML5' },
-            { src: devicon('css3/css3-original.svg'), alt: 'CSS3', title: 'CSS3' },
-            { src: devicon('react/react-original.svg'), alt: 'React', title: 'React' },
-            { src: devicon('nextjs/nextjs-original.svg'), alt: 'Next.js', title: 'Next.js' },
-            { src: devicon('vite/vite-original.svg'), alt: 'Vite', title: 'Vite' },
-            { src: devicon('tailwindcss/tailwindcss-original.svg'), alt: 'Tailwind CSS', title: 'Tailwind CSS' },
-            { src: devicon('materialui/materialui-original.svg'), alt: 'Material UI', title: 'Material UI' },
-            { text: 'DaisyUI' },
-        ],
-        backend: [
-            { src: 'https://nestjs.com/img/logo-small.svg', alt: 'NestJS', title: 'NestJS' },
-            { src: devicon('express/express-original.svg'), alt: 'Express.js', title: 'Express.js' },
-            { src: devicon('graphql/graphql-plain.svg'), alt: 'GraphQL', title: 'GraphQL' },
-            { src: devicon('django/django-plain.svg'), alt: 'Django', title: 'Django' },
-            { src: devicon('flask/flask-original.svg'), alt: 'Flask', title: 'Flask' },
-        ],
-        databases: [
-            { src: devicon('mysql/mysql-original.svg'), alt: 'MySQL', title: 'MySQL' },
-            { src: devicon('mongodb/mongodb-original.svg'), alt: 'MongoDB', title: 'MongoDB' },
-            { src: devicon('sqlite/sqlite-original.svg'), alt: 'SQLite', title: 'SQLite' },
-            { src: devicon('firebase/firebase-plain.svg'), alt: 'Firebase', title: 'Firebase' },
-        ],
-        devops: [
-            { src: devicon('linux/linux-original.svg'), alt: 'Linux', title: 'Linux' },
-            { src: devicon('docker/docker-original.svg'), alt: 'Docker', title: 'Docker' },
-            { src: devicon('nginx/nginx-original.svg'), alt: 'Nginx', title: 'Nginx' },
-            { src: devicon('git/git-original.svg'), alt: 'Git', title: 'Git' },
-            { src: devicon('github/github-original.svg'), alt: 'GitHub', title: 'GitHub Actions' },
-            { src: devicon('jest/jest-plain.svg'), alt: 'Jest', title: 'Jest' },
-            { src: devicon('eslint/eslint-original.svg'), alt: 'ESLint', title: 'ESLint' },
-        ],
-    };
+  const [activeFocus, setActiveFocus] = useState(0);
+  const current = focusAreas[activeFocus];
 
-    const renderTechRow = (items) =>
-        items.map((item) =>
-            item.src ? (
-                <img
-                    key={item.alt}
-                    src={item.src}
-                    width={ICON_SIZE}
-                    height={ICON_SIZE}
-                    alt={item.alt}
-                    title={item.title}
-                    className="tech-icon"
-                />
-            ) : (
-                <span key={item.text} className="tech-text-badge" title={item.text}>{item.text}</span>
-            )
-        );
+  const onFocusKeyDown = (event) => {
+    const forward = event.key === "ArrowDown" || event.key === "ArrowRight";
+    const backward = event.key === "ArrowUp" || event.key === "ArrowLeft";
+    if (!forward && !backward && event.key !== "Home" && event.key !== "End") return;
 
-    return (
-        <section className="about-me scroll-reveal" id="about-me">
-            {/* Dark bg + decorative blurs (reference style) */}
-            <div className="about-me-bg" />
-            <div className="about-me-glow about-me-glow--purple" />
-            <div className="about-me-glow about-me-glow--pink" />
+    event.preventDefault();
+    let next = activeFocus;
+    if (forward) next = (activeFocus + 1) % focusAreas.length;
+    if (backward) next = (activeFocus - 1 + focusAreas.length) % focusAreas.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = focusAreas.length - 1;
+    setActiveFocus(next);
+    document.getElementById(`focus-tab-${next}`)?.focus();
+  };
 
-            <div className="about-me-inner">
-                {/* Left: Hexagonal profile area with glow */}
-                <div className="about-me-visual">
-                    <div className="about-hex-wrap">
-                        <div className="about-hex-glow" />
-                        <div className="about-hex-frame">
-                                <div className="about-hex-inner">
-                                {/* Replace src with your photo e.g. /images/profile.jpg */}
-                                <img
-                                    src="/images/profile.jpg"
-                                    alt="Mariya Sultana"
-                                    className="about-hex-img"
-                                    onError={(e) => {
-                                        e.target.style.display = 'none';
-                                        e.target.nextElementSibling?.classList.add('show');
-                                    }}
-                                    onLoad={(e) => {
-                                        e.target.nextElementSibling?.classList.remove('show');
-                                    }}
-                                />
-                                <div className="about-hex-placeholder show">
-                                    <span>M</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+  return (
+    <section
+      className="about-me section-photo"
+      id="about-me"
+      aria-label="Built to ship, not just to demo"
+    >
+      <div className="section-photo__stage" aria-hidden="true">
+        <div className="section-photo__banner" />
+        <div className="section-photo__veil" />
+      </div>
+      <div className="about-me__wrap section-photo__content">
+        <header className="about-me__header scroll-reveal">
+          <p className="section-eyebrow">
+            <span className="section-eyebrow__num">02</span>
+            <span className="section-eyebrow__rule" aria-hidden="true" />
+            <span>About</span>
+          </p>
+          <h2 className="section-title about-me__title">
+            Built to ship, not just to demo.
+          </h2>
+        </header>
+
+        <div className="about-me__inner">
+          <aside className="about-me__visual">
+            <figure className="about-frame">
+              <div className="about-frame__glow" aria-hidden="true" />
+              <div className="about-frame__shell">
+                <div className="about-frame__media">
+                  <img
+                    src="/images/profile.png"
+                    alt="Mariya Sultana"
+                    className="about-frame__img"
+                    onError={(e) => {
+                      e.target.style.display = "none";
+                      e.target.nextElementSibling?.classList.add("show");
+                    }}
+                  />
+                  <div className="about-frame__fallback">
+                    <span>M</span>
+                  </div>
+                  <div className="about-frame__shade" aria-hidden="true" />
+                  <span className="about-frame__corner about-frame__corner--tl" aria-hidden="true" />
+                  <span className="about-frame__corner about-frame__corner--tr" aria-hidden="true" />
+                  <span className="about-frame__corner about-frame__corner--bl" aria-hidden="true" />
+                  <span className="about-frame__corner about-frame__corner--br" aria-hidden="true" />
                 </div>
+              </div>
+              <figcaption className="about-frame__caption">
+                <span className="about-frame__caption-name">Mariya Sultana</span>
+                <span className="about-frame__caption-role">
+                  Team Lead · Software Engineer
+                </span>
+              </figcaption>
+            </figure>
+          </aside>
 
-                {/* Right: Heading + text + skills */}
-                <div className="about-me-content">
-                    <h2 className="about-me-title">About me</h2>
-                    <p className="about-me-subtitle">Get to know me, my experience, and what I do</p>
+          <div className="about-me__content scroll-reveal">
+            <p className="about-me__kicker">mPair Technologies Ltd.</p>
 
-                    <p className="about-me-intro">
-                        I'm Mariya Sultana, a Software Engineer & Team Lead at mPair Technology Ltd.,
-                        building scalable multi-tenant SaaS and ecommerce solutions. I focus on backend
-                        architecture, high-performance APIs with Node.js, NestJS, and GraphQL, and
-                        optimized MySQL—while also contributing to AI features, frontend debugging, and
-                        team guidance.
-                    </p>
+            <p className="about-me__statement">
+              From the first API sketch to production deploy — I own the path that turns product
+              ideas into systems teams can rely on.
+            </p>
 
-                    <p className="about-me-text">
-                        As Adjunct Faculty, I teach CSE-2430 (Competitive Programming) and CSE-1221
-                        (Computer Programming II). At IIUC I've been a Teacher's Assistant for
-                        Computer Programming 1 & 2 Labs and Competitive Programming, and Mentor for
-                        the IIUC female competitive programming boot-camp.
-                    </p>
-
-                    <div className="about-me-skills">
-                        <h3 className="about-skills-label">🛠 Tech & Tools</h3>
-                        <div className="tech-categories-grid">
-                            <div className="tech-category-card">
-                                <h4 className="tech-cat-title">Languages</h4>
-                                <div className="tech-icons">{renderTechRow(tech.languages)}</div>
-                            </div>
-                            <div className="tech-category-card">
-                                <h4 className="tech-cat-title">Frontend</h4>
-                                <div className="tech-icons">{renderTechRow(tech.frontend)}</div>
-                            </div>
-                            <div className="tech-category-card">
-                                <h4 className="tech-cat-title">Backend & API</h4>
-                                <div className="tech-icons">{renderTechRow(tech.backend)}</div>
-                            </div>
-                            <div className="tech-category-card">
-                                <h4 className="tech-cat-title">Databases</h4>
-                                <div className="tech-icons">{renderTechRow(tech.databases)}</div>
-                            </div>
-                            <div className="tech-category-card">
-                                <h4 className="tech-cat-title">DevOps & Server</h4>
-                                <div className="tech-icons">{renderTechRow(tech.devops)}</div>
-                            </div>
-                            <div className="tech-category-card tech-hosting">
-                                <h4 className="tech-cat-title">Hosting</h4>
-                                <span className="tech-host-text">ExonHost KVM</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div className="about-me__copy">
+              <p>
+                At mPair I lead delivery on multi-tenant SaaS and ecommerce — shaping backend
+                architecture, GraphQL &amp; REST APIs, and MySQL performance while keeping React
+                frontends, AI features, and release pipelines moving together.
+              </p>
+              <p>
+                Outside product work, I teach CSE-2430 (Competitive Programming) and CSE-1221
+                (Computer Programming II) as Adjunct Faculty, and previously mentored programming
+                labs and the IIUC female competitive programming boot-camp.
+              </p>
             </div>
-        </section>
-    );
+
+            <div className="about-focus">
+              <p className="about-focus__label">
+                <span className="about-focus__rule" aria-hidden="true" />
+                Where I focus
+              </p>
+
+              <div className="about-focus__tabs">
+                <div
+                  className="about-focus__tablist"
+                  role="tablist"
+                  aria-label="Focus areas"
+                  onKeyDown={onFocusKeyDown}
+                >
+                  {focusAreas.map((item, i) => {
+                    const selected = i === activeFocus;
+                    return (
+                      <button
+                        key={item.id}
+                        id={`focus-tab-${i}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={selected}
+                        aria-controls={`focus-panel-${i}`}
+                        tabIndex={selected ? 0 : -1}
+                        className={`about-focus__tab ${selected ? "is-active" : ""}`}
+                        onClick={() => setActiveFocus(i)}
+                      >
+                        <span className="about-focus__num">0{i + 1}</span>
+                        <span className="about-focus__tab-label">{item.title}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div
+                  id={`focus-panel-${activeFocus}`}
+                  role="tabpanel"
+                  aria-labelledby={`focus-tab-${activeFocus}`}
+                  className="about-focus__panel"
+                >
+                  <p className="about-focus__panel-kicker">Focus 0{activeFocus + 1}</p>
+                  <h3 className="about-focus__title">{current.title}</h3>
+                  <p className="about-focus__note">{current.note}</p>
+                  <ul className="about-focus__tags">
+                    {current.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default AboutMe;

@@ -1,330 +1,216 @@
-/* Education – vertical timeline, bg matches About (#14001b) */
-
-.education {
+﻿.journey {
+  --section-photo: url("/img/journey-banner.png");
   position: relative;
-  padding: 80px 0 100px;
-  overflow: hidden;
-  background: #14001b;
+  /* vertical padding is on .section-photo__content so sticky stage stays edge-to-edge */
+  padding: 0;
+  background: var(--color-night);
+  overflow: visible;
+  scroll-margin-top: 5.75rem;
 }
 
-.education-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.education-bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 24px 24px;
-  pointer-events: none;
-  opacity: 0.8;
-}
-
-.education-glow {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.15;
-  pointer-events: none;
+.journey__inner {
+  position: relative;
   z-index: 1;
+  width: 100%;
+  max-width: 1100px;
+  /* margin-inline only — keep section-photo__content's -100svh pull-up */
+  margin-inline: auto;
 }
 
-.education-glow--purple {
-  width: 450px;
-  height: 450px;
-  background: rgba(128, 36, 135, 0.5);
-  top: 20%;
-  right: -10%;
+.journey__header {
+  margin-bottom: 2rem;
+  max-width: 36rem;
 }
 
-.education-inner {
-  position: relative;
-  z-index: 2;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 0 1.25rem;
-  box-sizing: border-box;
+.journey__header .section-title {
+  margin-bottom: 0.5rem;
 }
 
-@media (min-width: 768px) {
-  .education-inner {
-    padding: 0 2rem;
-  }
+/* Path switch — 2 options, not a Focus-style rail */
+.journey__switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  margin-bottom: 1.75rem;
+  padding: 0.3rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem;
+  background: rgba(var(--color-surface-rgb), 0.4);
+  max-width: 28rem;
 }
 
-/* Header – same design as Portfolio: title, purple underline, subtitle */
-.education-header {
-  text-align: center;
-  margin-bottom: 3.5rem;
-}
-
-.education-header h2 {
-  color: #ffffff;
-  font-size: 2.5rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin: 0 0 1rem 0;
-  font-family: "Poppins", sans-serif;
-  position: relative;
-  display: inline-block;
-}
-
-.education-header h2::after {
-  content: "";
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px;
-  height: 4px;
-  background: linear-gradient(90deg, #733177, #bd59bb);
-  border-radius: 2px;
-}
-
-.education-header__subtitle {
-  font-size: 1rem;
-  font-style: italic;
-  color: rgba(255, 255, 255, 0.75);
-  max-width: 600px;
-  margin: 1.25rem auto 0;
-  font-family: "Poppins", sans-serif;
-}
-
-@media (min-width: 768px) {
-  .education-header h2 {
-    font-size: 3rem;
-  }
-
-  .education-header__subtitle {
-    font-size: 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .education {
-    padding: 50px 0 70px;
-  }
-
-  .education-inner {
-    padding: 0 1rem;
-  }
-
-  .education-header h2 {
-    font-size: 2rem;
-  }
-
-  .education-header__subtitle {
-    font-size: 0.9rem;
-  }
-
-  .edu-card {
-    padding-left: 44px;
-  }
-
-  .edu-card__node {
-    left: 14px;
-    width: 12px;
-    height: 12px;
-  }
-
-  .edu-card__content {
-    padding: 1.2rem 1rem;
-  }
-
-  .edu-card__degree {
-    font-size: 1.2rem;
-  }
-
-  .edu-card__institution,
-  .edu-card__place {
-    font-size: 0.9rem;
-  }
-}
-
-/* Timeline container */
-.education-timeline {
-  position: relative;
-  padding: 0 0 2rem;
-}
-
-/* Central vertical line */
-.education-timeline__line {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  transform: translateX(-50%);
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(128, 36, 135, 0.4) 5%,
-    rgba(128, 36, 135, 0.95) 20%,
-    rgba(128, 36, 135, 0.95) 80%,
-    rgba(128, 36, 135, 0.4) 95%,
-    transparent 100%
-  );
-  box-shadow: 0 0 20px rgba(128, 36, 135, 0.6);
-}
-
-@media (max-width: 767px) {
-  .education-timeline__line {
-    left: 24px;
-  }
-}
-
-/* Card – base + alternating sides */
-.edu-card {
-  position: relative;
-  width: calc(50% - 32px);
-  margin-bottom: 3rem;
-  font-family: "Poppins", sans-serif;
-}
-
-.edu-card:last-child {
-  margin-bottom: 0;
-}
-
-.edu-card--left {
-  margin-right: auto;
-  padding-right: 0;
-  padding-left: 0;
-}
-
-.edu-card--right {
-  margin-left: auto;
-  padding-left: 0;
-  padding-right: 0;
-}
-
-@media (min-width: 768px) {
-  .edu-card--left {
-    padding-right: 56px;
-  }
-
-  .edu-card--right {
-    padding-left: 56px;
-  }
-}
-
-@media (max-width: 767px) {
-  .edu-card {
-    width: 100%;
-    padding-left: 52px;
-    padding-right: 0;
-    text-align: left;
-  }
-}
-
-/* Glowing node on timeline – pinkish-purple */
-.edu-card__node {
-  position: absolute;
-  top: 28px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #bd59bb, #802487);
-  box-shadow: 0 0 14px rgba(189, 89, 187, 0.9), 0 0 28px rgba(128, 36, 135, 0.6);
-  z-index: 2;
-}
-
-.edu-card--left .edu-card__node {
-  right: -24px;
-  left: auto;
-}
-
-.edu-card--right .edu-card__node {
-  left: -24px;
-  right: auto;
-}
-
-@media (max-width: 767px) {
-  .edu-card__node {
-    left: 16px;
-    right: auto;
-    transform: translateX(-50%);
-  }
-}
-
-/* Card content box – translucent dark purple, glowing border, left-aligned */
-.edu-card__content {
-  background: rgba(28, 8, 38, 0.88);
-  border: 1px solid rgba(128, 36, 135, 0.45);
-  border-radius: 14px;
-  padding: 1.4rem 1.35rem;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 20px rgba(128, 36, 135, 0.12);
-  text-align: left;
-}
-
-.edu-card__content:hover {
-  border-color: rgba(128, 36, 135, 0.65);
-  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.4), 0 0 28px rgba(128, 36, 135, 0.25);
-}
-
-/* Title row: icon + degree – icon left, degree right */
-.edu-card__title-row {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin-bottom: 0.45rem;
-}
-
-.edu-card__icon {
-  display: flex;
+.journey__seg {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
-  color: #a746a8;
-  font-size: 1.2rem;
-}
-
-.edu-card__degree {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #ffffff;
+  gap: 0.55rem;
   margin: 0;
-  letter-spacing: 0.5px;
-  line-height: 1.3;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: transparent;
+  color: var(--color-mute);
+  cursor: pointer;
+  transition: color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
-.edu-card__period {
-  display: block;
-  font-size: 0.9rem;
-  color: #a746a8;
-  margin-bottom: 0.6rem;
+.journey__seg:hover {
+  color: var(--color-ink);
 }
 
-/* Thin horizontal separator – light purple */
-.edu-card__separator {
-  height: 1px;
-  background: linear-gradient(90deg, rgba(196, 181, 253, 0.5), rgba(196, 181, 253, 0.2));
-  margin: 0 0 0.65rem 0;
+.journey__seg.is-active {
+  color: var(--color-ink);
+  background: linear-gradient(
+    135deg,
+    rgba(var(--color-vice-rgb), 0.35),
+    rgba(var(--color-sunset-rgb), 0.22)
+  );
+  box-shadow: inset 0 0 0 1px rgba(var(--color-vice-rgb), 0.35);
 }
 
-.edu-card__institution {
-  font-size: 0.98rem;
-  color: #ffffff;
-  line-height: 1.45;
-  margin: 0 0 0.2rem 0;
+.journey__seg-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.edu-card__institution-line2 {
-  font-size: 0.9rem;
-  color: #c4b5fd;
-  line-height: 1.45;
-  margin: 0 0 0.4rem 0;
+.journey__seg-count {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--color-vice);
 }
 
-.edu-card__place {
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.55);
+.journey__seg.is-active .journey__seg-count {
+  color: var(--color-sunset);
+}
+
+.journey__panel {
+  min-width: 0;
+  animation: journeyPanelIn 0.35s ease;
+}
+
+.journey__list {
+  list-style: none;
   margin: 0;
-  line-height: 1.45;
+  padding: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.journey__item {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--color-line);
+  transition: background 0.3s ease;
+}
+
+.journey__item:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--color-vice-rgb), 0.07),
+    transparent 55%
+  );
+}
+
+.journey__item.is-current .journey__title {
+  color: var(--color-ink);
+}
+
+.journey__item.is-current .journey__content {
+  position: relative;
+}
+
+.journey__when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.journey__time {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-sunset);
+}
+
+.journey__live {
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.35rem;
+  border: 1px solid rgba(var(--color-vice-rgb), 0.4);
+  background: rgba(var(--color-vice-rgb), 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-vice);
+}
+
+.journey__title {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.08;
+  color: var(--color-ink);
+}
+
+.journey__place {
+  margin: 0 0 0.5rem;
+  color: var(--color-vice);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.journey__detail {
+  margin: 0;
+  color: var(--color-mute);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 42rem;
+}
+
+@keyframes journeyPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .journey__item {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+    padding: 1.4rem 0.25rem 1.4rem 0;
+  }
+
+  .journey__when {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding-top: 0.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey__panel {
+    animation: none;
+  }
+
+  .journey__item {
+    transition: none;
+  }
+
+  .journey__item:hover {
+    transform: none;
+  }
 }

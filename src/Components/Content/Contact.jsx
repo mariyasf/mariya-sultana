@@ -1,14 +1,12 @@
-import { useState } from "react";
-import { FaUser } from "react-icons/fa";
-import "./CSS/contact.css";
+﻿import { useState } from "react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
-import { FaLocationDot } from "react-icons/fa6";
-import { IoCall } from "react-icons/io5";
+import "./CSS/contact.css";
 
 const FORM_ENDPOINT = "https://getform.io/f/pbmqgjvb";
 
 const Contact = () => {
-  const [submitStatus, setSubmitStatus] = useState(null); // null | 'sending' | 'success' | 'error'
+  const [submitStatus, setSubmitStatus] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -33,72 +31,105 @@ const Contact = () => {
   };
 
   return (
-    <section className="contact scroll-reveal" id="contact">
-      <div className="contact-bg" />
-      <div className="contact-inner">
-        <header className="contact-header">
-          <h2>Contact</h2>
-          <p className="contact-header__subtitle">Get in touch with me</p>
+    <section className="contact scroll-reveal" id="contact" aria-label="Final Mission">
+      <div className="contact__inner">
+        <header className="contact__header">
+          <p className="section-eyebrow">
+            <span className="section-eyebrow__num">06</span>
+            <span className="section-eyebrow__rule" aria-hidden="true" />
+            <span>Final Mission</span>
+          </p>
+          <h2 className="section-title contact__title">
+            Let&apos;s build something <span className="text-horizon">extraordinary.</span>
+          </h2>
+          <p className="section-lead">
+            Have an interesting project, an engineering challenge, or an opportunity to collaborate?
+          </p>
         </header>
 
-        <div className="contact-grid">
-          <div className="contact-info-block">
-            <h3 className="contact-block-title">Contact Info</h3>
-            <div className="contact-info">
-              <p className="contact-info__row">
-                <span className="contact-info__icon"><FaUser /></span>
-                <span>Mariya Sultana</span>
-              </p>
-               {/*
-  <p className="contact-info__row">
-    <span className="contact-info__icon"><IoCall /></span>
-    <span>+880 1717638616</span>
-  </p>
-  */}
-              <p className="contact-info__row">
-                <span className="contact-info__icon"><MdEmail /></span>
-                <span>mariasultanafahmida@gmail.com</span>
-              </p>
-              <p className="contact-info__row">
-                <span className="contact-info__icon"><FaLocationDot /></span>
-                <span>B-Block, Halishahar, Chittagong</span>
-              </p>
-            </div>
-          </div>
+        <div className="contact__grid">
+          <aside className="contact__aside">
+            <p className="contact__label">
+              <span className="contact__label-rule" aria-hidden="true" />
+              Direct lines
+            </p>
 
-          <div className="contact-form-block">
-            <h3 className="contact-block-title">Contact Me</h3>
-            <form className="contact-form" onSubmit={handleSubmit} method="POST">
-              <input type="hidden" name="form-name" value="contact" />
-              <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="contact-name" className="sr-only">Your Name</label>
-                  <input id="contact-name" type="text" name="name" className="form-control" placeholder="Your Name" required />
-                </div>
-                <div className="form-group">
-                  <label htmlFor="contact-email" className="sr-only">Your Email</label>
-                  <input id="contact-email" type="email" name="email" className="form-control" placeholder="Your Email" required />
-                </div>
-              </div>
-              <div className="form-group">
-                <label htmlFor="contact-subject" className="sr-only">Subject</label>
-                <input id="contact-subject" type="text" name="subject" className="form-control" placeholder="Subject" />
-              </div>
-              <div className="form-group">
-                <label htmlFor="contact-message" className="sr-only">Message</label>
-                <textarea id="contact-message" className="form-control" rows="5" name="message" placeholder="Message" required></textarea>
-              </div>
-              {submitStatus === "success" && (
-                <p className="form-message form-message--success" role="status">Message sent successfully. I'll get back to you soon.</p>
-              )}
-              {submitStatus === "error" && (
-                <p className="form-message form-message--error" role="alert">Something went wrong. Please try again or email directly.</p>
-              )}
-              <button type="submit" className="contact-btn" disabled={submitStatus === "sending"}>
-                {submitStatus === "sending" ? "Sending…" : "Send Message"}
-              </button>
-            </form>
-          </div>
+            <ul className="contact__links">
+              <li>
+                <a href="mailto:mariasultanafahmida@gmail.com" className="contact__link">
+                  <MdEmail aria-hidden="true" />
+                  <span>mariasultanafahmida@gmail.com</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/mariyasf/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact__link"
+                >
+                  <FaLinkedin aria-hidden="true" />
+                  <span>LinkedIn</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/mariyasf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact__link"
+                >
+                  <FaGithub aria-hidden="true" />
+                  <span>GitHub</span>
+                </a>
+              </li>
+            </ul>
+
+            <a className="contact__cv" href="/Mariya-Sultana.pdf" download>
+              Download CV
+            </a>
+          </aside>
+
+          <form className="contact__form" onSubmit={handleSubmit} method="POST">
+            <p className="contact__label">
+              <span className="contact__label-rule" aria-hidden="true" />
+              Send a message
+            </p>
+            <input type="hidden" name="form-name" value="contact" />
+            <div className="contact__row">
+              <label className="contact__field">
+                <span className="sr-only">Your Name</span>
+                <input type="text" name="name" placeholder="Your name" required />
+              </label>
+              <label className="contact__field">
+                <span className="sr-only">Your Email</span>
+                <input type="email" name="email" placeholder="Your email" required />
+              </label>
+            </div>
+            <label className="contact__field">
+              <span className="sr-only">Subject</span>
+              <input type="text" name="subject" placeholder="Subject" />
+            </label>
+            <label className="contact__field">
+              <span className="sr-only">Message</span>
+              <textarea name="message" rows="5" placeholder="Message" required />
+            </label>
+
+            {submitStatus === "success" && (
+              <p className="contact__status contact__status--ok" role="status">
+                Message sent. I&apos;ll get back to you soon.
+              </p>
+            )}
+            {submitStatus === "error" && (
+              <p className="contact__status contact__status--err" role="alert">
+                Something went wrong. Please try again or email directly.
+              </p>
+            )}
+
+            <button type="submit" className="contact__submit" disabled={submitStatus === "sending"}>
+              {submitStatus === "sending" ? "Sending…" : "Send message"}
+            </button>
+          </form>
         </div>
       </div>
     </section>
