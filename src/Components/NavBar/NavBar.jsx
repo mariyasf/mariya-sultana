@@ -1,5 +1,4 @@
-import React from "react";
-import { IconButton } from "@material-tailwind/react";
+﻿import React from "react";
 import "./navbar.css";
 
 const NavBar = () => {
@@ -8,18 +7,27 @@ const NavBar = () => {
   const scrollLockRef = React.useRef(0);
 
   React.useEffect(() => {
-    window.addEventListener(
-      "resize",
-      () => window.innerWidth >= 769 && setOpenNav(false),
-    );
+    const onResize = () => {
+      if (window.innerWidth >= 900) setOpenNav(false);
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, []);
+
+  React.useEffect(() => {
+    document.body.style.overflow = openNav ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [openNav]);
 
   React.useEffect(() => {
     const sections = [
       { id: "home", el: document.getElementById("header") },
       { id: "about", el: document.getElementById("about-me") },
-      { id: "education", el: document.getElementById("education") },
+      { id: "journey", el: document.getElementById("journey") },
       { id: "projects", el: document.getElementById("portfolio") },
+      { id: "arsenal", el: document.getElementById("arsenal") },
       { id: "contact", el: document.getElementById("contact") },
     ].filter((s) => s.el);
 
@@ -50,9 +58,9 @@ const NavBar = () => {
   const navLinks = [
     { id: "home", label: "Home", href: "#header" },
     { id: "about", label: "About Me", href: "#about-me" },
-    { id: "education", label: "Education", href: "#education" },
+    { id: "journey", label: "Journey", href: "#journey" },
     { id: "projects", label: "My Projects", href: "#portfolio" },
-    { id: "contact", label: "Contact", href: "#contact" },
+    { id: "arsenal", label: "Arsenal", href: "#arsenal" },
   ];
 
   const navList = (
@@ -74,11 +82,13 @@ const NavBar = () => {
   return (
     <div className="navbar-container">
       <div className="desktop-nav">
-        <a href="#header" className="navbar-logo">
-          <span className="logo-circle">M</span>
+        <a href="#header" className="navbar-logo" aria-label="Mariya Sultana — back to top">
+          <img src="/favicon.jpeg" alt="" className="logo-img" width="40" height="40" />
         </a>
-        <nav className="nav-menu">{navList}</nav>
-        <a href="#contact" className="btn-contact-nav">
+        <nav className="nav-menu" aria-label="Primary">
+          {navList}
+        </nav>
+        <a href="#contact" className="btn-contact-nav" onClick={() => handleNavClick("contact")}>
           Contact
         </a>
       </div>
@@ -95,43 +105,28 @@ const NavBar = () => {
           />
         )}
         <div className="mobile-header">
-          <a href="#header" className="navbar-brand-mobile">
-            <span className="logo-circle">M</span>
+          <a href="#header" className="navbar-brand-mobile" aria-label="Mariya Sultana — back to top">
+            <img src="/favicon.jpeg" alt="" className="logo-img" width="40" height="40" />
           </a>
-          <IconButton
-            variant="text"
-            className="mobile-menu-toggle"
-            ripple={false}
-            onClick={() => setOpenNav(!openNav)}
+          <button
+            type="button"
+            className={`mobile-menu-toggle ${openNav ? "is-open" : ""}`}
+            onClick={() => setOpenNav((v) => !v)}
             aria-label={openNav ? "Close menu" : "Open menu"}
+            aria-expanded={openNav}
           >
-            {openNav ? (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                className="h-6 w-6"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
-          </IconButton>
+            <span />
+            <span />
+            <span />
+          </button>
         </div>
         <div className={`mobile-menu ${openNav ? "open" : ""}`}>
           {navList}
-          <a href="#contact" className="btn-contact-nav mobile-contact-btn">
+          <a
+            href="#contact"
+            className="btn-contact-nav mobile-contact-btn"
+            onClick={() => handleNavClick("contact")}
+          >
             Contact
           </a>
         </div>

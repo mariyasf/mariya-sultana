@@ -1,10 +1,15 @@
-/* Activities / Services – same gradient bg as Education: left #290a2f, middle #401646, right #200626 */
+/* Activities / Services – wine/rose palette */
 
 .activities-section {
   position: relative;
   padding: 80px 24px 120px;
   overflow: hidden;
-  background: linear-gradient(to right, #290a2f 0%, #401646 40%, #200626 100%);
+  background: linear-gradient(
+    to right,
+    var(--color-deep) 0%,
+    var(--color-surface) 40%,
+    var(--color-night-2) 100%
+  );
 }
 
 .activities-section::before {
@@ -27,21 +32,21 @@
 }
 
 .activities-section .content-header h2 {
-  color: #ffffff;
-  font-family: "Poppins", sans-serif;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
 }
 
 .activities-section .content-header::after {
-  background: #f97316;
+  background: var(--color-vice);
 }
 
 .activities-section h3,
 .activities-section p,
 .activities-section a {
-  color: rgba(255, 255, 255, 0.9);
-  font-family: "Poppins", sans-serif;
+  color: rgba(246, 238, 241, 0.9);
+  font-family: var(--font-sans);
 }
 
 .activities-section a:hover {
-  color: #f97316;
+  color: var(--color-sunset);
 }

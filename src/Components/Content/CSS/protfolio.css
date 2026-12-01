@@ -1,450 +1,218 @@
-.portfolio {
+﻿.missions {
   position: relative;
-  padding: 60px 30px 30px 30px;
-  background: #ffffff;
-  border-bottom: 30px solid #f6d155;
-}
-
-.portfolio #portfolio-flters {
-  padding: 0;
-  margin: -15px 0 30px 0;
-  list-style: none;
-  font-size: 0;
-}
-
-.portfolio #portfolio-flters li {
-  cursor: pointer;
-  margin: 15px -1px 0 0;
-  display: inline-block;
-  height: 35px;
-  padding: 10px;
-  color: #666666;
-  font-size: 13px;
-  line-height: 15px;
-  text-transform: uppercase;
-  border: 1px solid #ff6f61;
-  background: #ffffff;
-  transition: all 0.3s ease-in-out;
-}
-
-.portfolio #portfolio-flters li:hover,
-.portfolio #portfolio-flters li.filter-active {
-  background: #ff6f61;
-  color: #222222;
-}
-
-.portfolio .portfolio-item {
-  position: relative;
-  height: 250px;
+  padding: 5rem 1.25rem 6rem;
+  background: var(--color-night);
   overflow: hidden;
 }
 
-.portfolio .portfolio-item figure {
-  background: #ffffff;
-  overflow: hidden;
-  height: 220px;
-  position: relative;
-  border-radius: 0;
-  margin: 0;
-}
-
-.portfolio .portfolio-item figure img {
-  width: 100%;
-  height: 100%;
-}
-
-.portfolio .portfolio-item figure:hover img {
-  opacity: 0.3;
-  transition: 0.3s;
-}
-
-.portfolio .portfolio-item figure .link-preview,
-.portfolio .portfolio-item figure .link-details,
-.portfolio .portfolio-item figure .portfolio-title {
-  position: absolute;
-  display: inline-block;
-  opacity: 0;
-  line-height: 1;
-  text-align: center;
-  width: 45px;
-  height: 35px;
-  background: #ff6f61;
-  transition: 0.2s linear;
-}
-
-.portfolio .portfolio-item figure .link-preview span,
-.portfolio .portfolio-item figure .link-details span {
-  color: #222222;
-  padding-top: 10px;
-  font-size: 16px;
-}
-
-.portfolio .portfolio-item figure .link-preview:hover,
-.portfolio .portfolio-item figure .link-details:hover {
-  background: #222222;
-}
-
-.portfolio .portfolio-item figure .link-preview:hover span,
-.portfolio .portfolio-item figure .link-details:hover span {
-  color: #ff6f61;
-}
-
-.portfolio .portfolio-item figure .link-preview {
-  left: 50%;
-  top: calc(25% - 18px);
-}
-
-.portfolio .portfolio-item figure .link-details {
-  right: 50%;
-  top: calc(25% - 18px);
-}
-
-.portfolio .portfolio-item figure .portfolio-title {
-  margin: 0;
-  width: 100%;
-  height: 50%;
-  left: 0;
-  right: 0;
-  top: 100%;
-  padding: 30px 10px;
-  color: #222222;
-  font-size: 16px;
-  font-weight: 600;
-  background: rgba(255, 111, 97, 0.5);
-  border-radius: 0;
-}
-
-.portfolio .portfolio-item figure .portfolio-title:hover {
-  text-decoration: none;
-}
-
-.portfolio .portfolio-item figure .portfolio-title span {
-  display: block;
-  margin-top: 10px;
-  font-family: "Open Sans", sans-serif;
-  font-size: 13px;
-  font-weight: 300;
-}
-
-.portfolio .portfolio-item figure:hover .link-preview {
-  opacity: 1;
-  left: calc(50% - 61px);
-}
-
-.portfolio .portfolio-item figure:hover .link-details {
-  opacity: 1;
-  right: calc(50% - 61px);
-}
-
-.portfolio .portfolio-item figure:hover .portfolio-title {
-  opacity: 1;
-  top: 50%;
-}
-
-/* Modern Portfolio Section – Dark Purple theme */
-.portfolio-section {
-  padding: 80px 0;
-  background: #17001d;
-  position: relative;
-}
-
-.portfolio-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
-
-.portfolio-header {
-  text-align: center;
-  margin-bottom: 3rem;
-}
-
-.portfolio-header h2 {
-  font-size: 3rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 1rem;
-  position: relative;
-  display: inline-block;
-}
-
-.portfolio-header h2::after {
-  content: "";
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px;
-  height: 4px;
-  background: linear-gradient(90deg, #733177, #bd59bb);
-  border-radius: 2px;
-}
-
-.portfolio-header p {
-  font-size: 1rem;
-  font-style: italic;
-  color: rgba(255, 255, 255, 0.75);
-  max-width: 600px;
+.missions__inner {
+  max-width: 1100px;
   margin: 0 auto;
 }
 
-/* Filter Buttons */
-.filter-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  margin-bottom: 3rem;
-  flex-wrap: wrap;
-}
-
-.filter-btn {
-  padding: 0.8rem 1.5rem;
-  border: 2px solid rgba(128, 36, 135, 0.6);
-  background: transparent;
-  color: rgba(255, 255, 255, 0.9);
-  border-radius: 50px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.filter-btn:hover {
-  border-color: #802487;
-  color: #ffffff;
-  background: rgba(128, 36, 135, 0.25);
-  transform: translateY(-2px);
-  box-shadow: 0 0 20px rgba(128, 36, 135, 0.35);
-}
-
-.filter-btn.active {
-  background: #802487;
-  color: #ffffff;
-  border-color: transparent;
-  transform: translateY(-2px);
-  box-shadow: 0 0 25px rgba(128, 36, 135, 0.45);
-}
-
-/* Portfolio Grid */
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 2rem;
+.missions__header {
   margin-bottom: 2rem;
 }
 
-/* Portfolio Card – default: #18021e & #733177 */
-.portfolio-card {
-  background: linear-gradient(180deg, #18021e 0%, #1a0322 50%, #18021e 100%);
-  border-radius: 20px;
+.missions__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.missions__filter {
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line-strong);
+  background: transparent;
+  color: var(--color-label);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.missions__filter:hover {
+  border-color: var(--color-vice);
+  color: var(--color-ink);
+}
+
+.missions__filter.is-active {
+  background: var(--color-vice);
+  border-color: var(--color-vice);
+  color: var(--color-night);
+}
+
+.missions__grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.missions__empty {
+  text-align: center;
+  color: var(--color-mute);
+  padding: 2rem 0;
+}
+
+.mission-card {
+  border: 1px solid var(--color-line);
+  border-radius: 1.35rem;
   overflow: hidden;
-  border: 1px solid rgba(115, 49, 119, 0.4);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(115, 49, 119, 0.15);
-  transition: all 0.3s ease;
-  position: relative;
+  background: rgba(var(--color-surface-rgb), 0.55);
+  transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
-.portfolio-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(189, 89, 187, 0.6);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(189, 89, 187, 0.25);
+.mission-card:hover {
+  border-color: rgba(var(--color-vice-rgb), 0.45);
+  transform: translateY(-3px);
 }
 
-.card-image-container {
+.mission-card__media {
   position: relative;
-  height: 250px;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #18021e;
+  background: var(--color-surface);
 }
 
-.card-image {
+.mission-card__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  display: block;
+  transition: transform 0.5s ease;
 }
 
-.portfolio-card:hover .card-image {
-  transform: scale(1.05);
+.mission-card:hover .mission-card__media img {
+  transform: scale(1.04);
 }
 
-.card-overlay {
+.mission-card__shade {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, rgba(189, 89, 187, 0.9), rgba(133, 43, 126, 0.9));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(var(--color-night-rgb), 0.8) 100%);
+  pointer-events: none;
 }
 
-.portfolio-card:hover .card-overlay {
-  opacity: 1;
+.mission-card__num {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--color-ink);
+  z-index: 1;
 }
 
-.card-actions {
-  display: flex;
-  gap: 1rem;
-}
-
-.action-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.8rem 1.2rem;
-  background: rgba(128, 36, 135, 0.4);
-  color: #ffffff;
-  text-decoration: none;
-  border-radius: 50px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  transition: all 0.3s ease;
-}
-
-.action-btn:hover {
-  background: #802487;
-  color: #ffffff;
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(128, 36, 135, 0.4);
-}
-
-.card-content {
-  padding: 1.5rem;
-  background: linear-gradient(180deg, #18021e 0%, rgba(115, 49, 119, 0.12) 100%);
-}
-
-.card-title {
-  font-size: 1.3rem;
+.mission-card__badge {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 1;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--color-vice);
+  color: var(--color-night);
+  font-size: 0.7rem;
   font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 1rem;
-  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.card-categories {
+.mission-card__body {
+  padding: 1.15rem 1.15rem 1.25rem;
+}
+
+.mission-card__meta {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+.mission-card__title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1rem + 1vw, 1.75rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  color: var(--color-ink);
+}
+
+.mission-card__tags {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mission-card__tags li {
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  font-size: 0.72rem;
+  color: var(--color-mute);
+}
+
+.mission-card__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.category-tag {
-  display: inline-block;
-  padding: 0.35rem 0.9rem;
-  background: linear-gradient(135deg, #733177, #852b7e);
-  color: #ffffff;
-  border-radius: 20px;
-  font-size: 0.8rem;
+.mission-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line-strong);
+  color: var(--color-ink);
+  font-size: 0.85rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  box-shadow: 0 2px 10px rgba(115, 49, 119, 0.4);
+  text-decoration: none;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
 
-.no-projects {
-  text-align: center;
-  padding: 3rem;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 1.1rem;
+.mission-card__btn:hover {
+  border-color: var(--color-vice);
+  color: var(--color-vice);
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-  .portfolio-section {
-    padding: 60px 0;
-  }
+.mission-card__btn--primary {
+  background: var(--color-vice);
+  border-color: var(--color-vice);
+  color: var(--color-night);
+}
 
-  .portfolio-container {
-    padding: 0 1rem;
-  }
+.mission-card__btn--primary:hover {
+  background: var(--color-sunset);
+  border-color: var(--color-sunset);
+  color: var(--color-night);
+}
 
-  .portfolio-header h2 {
-    font-size: 2.5rem;
-  }
-
-  .portfolio-header p {
-    font-size: 0.95rem;
-  }
-
-  .filter-buttons {
-    gap: 0.5rem;
-  }
-
-  .filter-btn {
-    padding: 0.6rem 1rem;
-    font-size: 0.8rem;
-  }
-
-  .portfolio-grid {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .card-image-container {
-    height: 200px;
+@media (min-width: 700px) {
+  .missions__grid {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-@media (max-width: 480px) {
-  .portfolio-section {
-    padding: 50px 0 70px;
-  }
-
-  .portfolio-container {
-    padding: 0 0.75rem;
-  }
-
-  .portfolio-header h2 {
-    font-size: 1.85rem;
-  }
-
-  .portfolio-header p {
-    font-size: 0.9rem;
-  }
-
-  .filter-buttons {
-    gap: 0.4rem;
-    margin-bottom: 2rem;
-  }
-
-  .filter-btn {
-    padding: 0.5rem 0.85rem;
-    font-size: 0.75rem;
-    min-height: 44px;
-  }
-
-  .portfolio-grid {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
-  .card-image-container {
-    height: 180px;
-  }
-
-  .card-content {
-    padding: 1.25rem;
-  }
-
-  .card-title {
-    font-size: 1.15rem;
-  }
-
-  .card-actions {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .action-btn {
-    padding: 0.6rem 1rem;
-    font-size: 0.85rem;
-    min-height: 44px;
+@media (min-width: 768px) {
+  .missions {
+    padding: 6.5rem 2rem 7rem;
   }
 }
+
+@media (min-width: 1024px) {
+  .missions__grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+

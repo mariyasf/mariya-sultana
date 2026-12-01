@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import "./CSS/protfolio.css";
-import "./CSS/animations.css";
 import ProtfolioCard from "./ProtfolioCard";
 
 const hasTag = (proj, tag) =>
@@ -20,7 +19,6 @@ const Protfolio = () => {
       .catch(() => setProject([]));
   }, []);
 
-  /** Client projects first so they stay visible without scrolling past 18+ cards */
   const orderedProjects = useMemo(() => {
     return [...project].sort((a, b) => {
       const aClient = hasTag(a, "client");
@@ -39,60 +37,53 @@ const Protfolio = () => {
             proj.categories?.toLowerCase().includes(filter.toLowerCase()),
         );
 
+  const filters = [
+    { id: "all", label: "All" },
+    { id: "client", label: "Client" },
+    { id: "web", label: "Web" },
+    { id: "react", label: "React" },
+    { id: "javascript", label: "JavaScript" },
+  ];
+
   return (
-    <div className="portfolio-section scroll-reveal" id="portfolio">
-      <div className="portfolio-container">
-        <div className="portfolio-header animate-fadeInUp">
-          <h2>My Portfolio</h2>
-          <p>Explore my recent projects and creative works</p>
+    <section className="missions scroll-reveal" id="portfolio" aria-label="Mission Select">
+      <div className="missions__inner">
+        <header className="missions__header">
+          <p className="section-eyebrow">
+            <span className="section-eyebrow__num">04</span>
+            <span className="section-eyebrow__rule" aria-hidden="true" />
+            <span>Mission Select</span>
+          </p>
+          <h2 className="section-title">Mission Select</h2>
+          <p className="section-lead">Select a project to explore.</p>
+        </header>
+
+        <div className="missions__filters" role="tablist" aria-label="Filter projects">
+          {filters.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={filter === item.id}
+              className={`missions__filter ${filter === item.id ? "is-active" : ""}`}
+              onClick={() => setFilter(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
 
-        <div className="filter-buttons animate-slideDown">
-          <button
-            className={`filter-btn ${filter === "all" ? "active" : ""}`}
-            onClick={() => setFilter("all")}
-          >
-            All Projects
-          </button>
-          <button
-            className={`filter-btn ${filter === "client" ? "active" : ""}`}
-            onClick={() => setFilter("client")}
-          >
-            Client project
-          </button>
-          <button
-            className={`filter-btn ${filter === "web" ? "active" : ""}`}
-            onClick={() => setFilter("web")}
-          >
-            Web Design
-          </button>
-          <button
-            className={`filter-btn ${filter === "react" ? "active" : ""}`}
-            onClick={() => setFilter("react")}
-          >
-            React
-          </button>
-          <button
-            className={`filter-btn ${filter === "javascript" ? "active" : ""}`}
-            onClick={() => setFilter("javascript")}
-          >
-            JavaScript
-          </button>
-        </div>
-
-        <div className="portfolio-grid">
-          {filteredProjects.map((proj) => (
-            <ProtfolioCard key={proj.id} proj={proj}></ProtfolioCard>
+        <div className="missions__grid">
+          {filteredProjects.map((proj, index) => (
+            <ProtfolioCard key={proj.id} proj={proj} index={index} />
           ))}
         </div>
 
         {filteredProjects.length === 0 && (
-          <div className="no-projects animate-fadeInUp">
-            <p>No projects found in this category.</p>
-          </div>
+          <p className="missions__empty">No missions found in this category.</p>
         )}
       </div>
-    </div>
+    </section>
   );
 };
 
