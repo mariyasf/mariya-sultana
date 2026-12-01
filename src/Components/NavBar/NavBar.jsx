@@ -83,10 +83,10 @@ const NavBar = () => {
     <div className="navbar-container">
       <div className="desktop-nav">
         <a href="#header" className="navbar-logo" aria-label="Mariya Sultana — back to top">
-          <img src="/favicon.jpeg" alt="" className="logo-img" width="40" height="40" />
+          <img src="/favicon.png" alt="" className="logo-img" width="40" height="40" />
         </a>
         <nav className="nav-menu" aria-label="Primary">
-          {navList}
+          {navList} 
         </nav>
         <a href="#contact" className="btn-contact-nav" onClick={() => handleNavClick("contact")}>
           Contact
